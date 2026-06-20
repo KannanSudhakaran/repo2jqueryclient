@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Spring Boot REST API Tester</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; }
+    h2 { text-align: center; }
+    button {
+        display: block; width: 100%; padding: 12px; margin: 8px 0;
+        font-size: 16px; cursor: pointer; border: none; border-radius: 4px;
+        color: white;
+    }
+    #btnGet    { background: #28a745; }
+    #btnPost   { background: #007bff; }
+    #btnPut    { background: #ffc107; color: black; }
+    #btnDelete { background: #dc3545; }
+    #result {
+        margin-top: 20px; padding: 15px; background: #f4f4f4;
+        border-radius: 4px; min-height: 40px; font-family: monospace;
+        white-space: pre-wrap;
+    }
+</style>
+</head>
+<body>
+
+<h2>Spring Boot REST API Tester</h2>
+
+<button id="btnGet">GET</button>
+<button id="btnPost">POST</button>
+<button id="btnPut">PUT</button>
+<button id="btnDelete">DELETE</button>
+
+<div id="result">Response will appear here...</div>
+
+<script>
+    const baseUrl = "http://localhost:8080/api/demo";
+
+    function callApi(method) {
+        $.ajax({
+            url: baseUrl,
+            type: method,
+            success: function (response) {
+                $("#result").text(response);
+            },
+            error: function (xhr, status, error) {
+                $("#result").text("Error: " + status + " - " + error);
+            }
+        });
+    }
+
+    $("#btnGet").click(function () { callApi("GET"); });
+    $("#btnPost").click(function () { callApi("POST"); });
+    $("#btnPut").click(function () { callApi("PUT"); });
+    $("#btnDelete").click(function () { callApi("DELETE"); });
+</script>
+
+</body>
+</html>
